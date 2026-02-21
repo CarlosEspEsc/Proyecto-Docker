@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piedra, Papel o Tijera - Historial</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>✊ Piedra, Papel o Tijera ✋</h1>
+        <h2>✌️ Batalla contra la computadora ✌️</h2>
+        
+        <div class="game-area">
+            <div class="buttons">
+                <button class="btn piedra" data-jugada="piedra">
+                    <span class="emoji">✊</span> Piedra
+                </button>
+                <button class="btn papel" data-jugada="papel">
+                    <span class="emoji">✋</span> Papel
+                </button>
+                <button class="btn tijera" data-jugada="tijera">
+                    <span class="emoji">✌️</span> Tijera
+                </button>
+            </div>
+            
+            <div class="resultado" id="resultado">
+                <p>¡Haz clic en un botón para jugar!</p>
+            </div>
+        </div>
+        
+        <div class="historial-area">
+            <h3>📜 Historial de partidas (últimas 50) 📜</h3>
+            <div class="table-container">
+                <table id="tabla-historial">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tu jugada</th>
+                            <th>Computadora</th>
+                            <th>Resultado</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historial-body">
+                        <tr>
+                            <td colspan="5" class="cargando">Cargando historial...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

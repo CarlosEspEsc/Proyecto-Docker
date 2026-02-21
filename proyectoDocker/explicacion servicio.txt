@@ -1,0 +1,39 @@
+Servicio db: Usa PostgreSQL 15 Alpine (ligero).
+Las variables de entorno se definen con valores por defecto 
+(se pueden sobrescribir con un archivo .env).
+El volumen pg_data garantiza que los datos persistan entre reinicios. 
+Se incluye un healthcheck para que el backend espere a que la base de datos esté lista.
+
+
+
+Servicio backend: Se construye desde el contexto ./backend. Depende de que db esté healthy. 
+Se le pasan las credenciales de la base de datos y la dirección del host (db). 
+Expone el puerto 5000 al host para pruebas locales.
+
+
+
+Servicio frontend: Se construye desde ./frontend. Sirve archivos estáticos con Nginx y 
+mapea el puerto 80 del contenedor al 8080 del host.
+
+
+
+Red: Se crea una red personalizada ppt-network para la comunicación entre servicios.
+
+
+
+Volumen: Definido a nivel superior para que Docker lo gestione.
+
+Estructura
+tu-proyecto/
+├── docker-compose.yml
+├── .env                  (opcional, para variables sensibles)
+├── backend/
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   └── app.py
+└── frontend/
+    ├── Dockerfile
+    ├── index.html
+    ├── style.css         (opcional)
+    └── script.js
+
